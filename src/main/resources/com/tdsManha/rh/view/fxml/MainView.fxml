@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.BorderPane?>
+
+<!-- Define o controller principal para esta view -->
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tdsManha.rh.controller.MainController">
+    <center>
+        <!-- Adiciona um fx:id para que o MainController possa acessá-lo -->
+        <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <!-- Aba Início (Dashboard) -->
+                <Tab text="Início">
+                    <content>
+                        <!-- Adiciona um fx:id para que o MainController possa acessar o controller do Dashboard -->
+                        <fx:include fx:id="dashboardView" source="DashboardView.fxml" />
+                    </content>
+                </Tab>
+
+                <!-- Aba Colaboradores -->
+                <Tab text="Colaboradores">
+                    <content>
+                        <fx:include source="ColaboradorView.fxml" />
+                    </content>
+                </Tab>
+
+                <!-- Aba Gestão de Férias -->
+                <Tab text="Gestão de Férias">
+                    <content>
+                        <fx:include source="FeriasView.fxml" />
+                    </content>
+                </Tab>
+
+                <!-- Aba Avaliação de Desempenho -->
+                <Tab text="Avaliação de Desempenho">
+                    <content>
+                        <fx:include source="AvaliacaoView.fxml" />
+                    </content>
+                </Tab>
+
+                <!-- Aba Administração -->
+                <Tab text="Administração">
+                    <content>
+                        <fx:include source="AdminView.fxml" />
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

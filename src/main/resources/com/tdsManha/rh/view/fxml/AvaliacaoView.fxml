@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" spacing="10.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tdsManha.rh.controller.AvaliacaoController">
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+    </padding>
+    <Label text="Avaliação de Desempenho">
+        <font>
+            <Font name="System Bold" size="18.0" />
+        </font>
+    </Label>
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label text="Selecione o Colaborador:" />
+        <ComboBox fx:id="colaboradorComboBox" prefWidth="300.0" promptText="Nenhum colaborador selecionado" />
+    </HBox>
+    <Separator prefWidth="200.0" />
+    <VBox spacing="5.0">
+        <Label text="Registrar Nova Avaliação">
+            <font>
+                <Font name="System Bold" size="14.0" />
+            </font>
+        </Label>
+        <GridPane hgap="10.0" vgap="5.0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="150.0" minWidth="10.0" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="150.0" minWidth="10.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+            </rowConstraints>
+            <Label text="Data da Avaliação:" />
+            <DatePicker fx:id="dataAvaliacaoPicker" GridPane.columnIndex="1" />
+            <Label text="Nota (1.0 a 5.0):" GridPane.rowIndex="1" />
+            <Spinner fx:id="notaSpinner" editable="true" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Plano de Ação:" GridPane.columnIndex="2" />
+            <TextArea fx:id="planoAcaoTextArea" prefHeight="60.0" wrapText="true" GridPane.columnIndex="2" GridPane.rowSpan="2" />
+        </GridPane>
+        <Button fx:id="salvarButton" mnemonicParsing="false" onAction="#handleSalvarButton" text="Salvar Avaliação" />
+    </VBox>
+    <Separator prefWidth="200.0" />
+    <Label text="Histórico de Avaliações do Colaborador">
+        <font>
+            <Font name="System Bold" size="14.0" />
+        </font>
+    </Label>
+    <TableView fx:id="avaliacaoTableView" prefHeight="200.0">
+        <columns>
+            <TableColumn fx:id="dataColumn" prefWidth="150.0" text="Data da Avaliação" />
+            <TableColumn fx:id="notaColumn" prefWidth="100.0" text="Nota" />
+            <TableColumn fx:id="planoAcaoColumn" prefWidth="450.0" text="Plano de Ação" />
+        </columns>
+    </TableView>
+</VBox>

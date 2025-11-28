@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<GridPane hgap="20.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tdsManha.rh.controller.AdminController">
+    <columnConstraints>
+        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+    </rowConstraints>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <VBox spacing="10.0">
+        <Label text="Gerenciar Departamentos">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+        <ListView fx:id="departamentoListView" prefHeight="200.0" />
+        <Label text="Nome do Departamento:" />
+        <TextField fx:id="departamentoField" />
+        <HBox spacing="10.0">
+            <Button fx:id="addDepartamentoButton" onAction="#handleAddDepartamento" text="Adicionar Novo" />
+            <Button fx:id="updateDepartamentoButton" onAction="#handleUpdateDepartamento" text="Salvar Edição" />
+            <Button fx:id="deleteDepartamentoButton" onAction="#handleDeleteDepartamento" text="Excluir" />
+        </HBox>
+    </VBox>
+    <VBox spacing="10.0" GridPane.columnIndex="1">
+        <Label text="Gerenciar Cargos">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+        <ListView fx:id="cargoListView" prefHeight="200.0" />
+        <Label text="Nome do Cargo:" />
+        <TextField fx:id="cargoField" />
+        <HBox spacing="10.0">
+            <Button fx:id="addCargoButton" onAction="#handleAddCargo" text="Adicionar Novo" />
+            <Button fx:id="updateCargoButton" onAction="#handleUpdateCargo" text="Salvar Edição" />
+            <Button fx:id="deleteCargoButton" onAction="#handleDeleteCargo" text="Excluir" />
+        </HBox>
+    </VBox>
+</GridPane>
